@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+{% block title %}Exchange #{{ swap.pk }} · {{ swap.target }}{% endblock %}
+{% block content %}
+
+<nav class="breadcrumb">
+  <a href="{% url 'dashboard' %}">DASHBOARD</a>
+  <span>/</span>
+  <span>EXCHANGE #{{ swap.pk }}</span>
+</nav>
+
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.4rem;flex-wrap:wrap">
+  <div>
+    <h1 style="margin:0 0 .4rem">{{ swap.target }}</h1>
+    <p style="margin:0;font-size:.88rem;color:var(--txt-4);font-family:'Space Grotesk',monospace">
+      PARTICIPANTS: {{ swap.requester.first_name|upper }} &harr; {{ swap.target.owner.first_name|upper }}
+      &nbsp;&middot;&nbsp; EXCHANGE ID: #{{ swap.pk }}
+    </p>
+  </div>
+  <span class="pill pill-{{ swap.status }}" style="font-size:.8rem;padding:.3rem .9rem;margin-top:.3rem">
+    {{ swap.get_status_display|upper }}
+  </span>
+</div>
+<hr style="border:none;border-top:1px solid var(--border);margin:1.2rem 0 2rem">
+
+<div class="columns">
+
+  <!-- ── Left: Proposals + Actions ───────────────────────────── -->
+  <section>
+    <h2 style="margin-bottom:1.2rem">
+      {% if swap.status == 'accepted' or swap.status == 'completed' %}Agreed Exchange Terms{% else %}Proposal Ledger{% endif %}
+    </h2>
+
+    {% for p in swap.proposals.all reversed %}
+      <div class="proposal-box {% if forloop.first %}is-latest{% endif %}">
+        {% if forloop.first %}<span class="proposal-latest-tag">[ LATEST VERSION ]</span>{% endif %}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem">
+          <span style="font-size:.85rem;font-weight:700;color:var(--brand);font-family:'Space Grotesk',sans-serif">{{ p.author.first_name|upper }}</span>
+          <small style="color:var(--txt-4);font-family:'Space Grotesk',monospace">{{ p.created|date:"j M Y, H:i" }}</small>
+        </div>
+        <h3 style="margin-bottom:.5rem;font-size:1rem;line-height:1.4">
+          {% for i in p.items.all %}
+            {{ i }}{% if not forloop.last %} <span style="color:var(--brand);font-weight:700">+</span> {% endif %}
+          {% endfor %}
+        </h3>
+        <p style="margin:.5rem 0;font-size:.9rem;color:var(--txt-2)"><strong>Offer message</strong> {{ p.terms }}</p>
+        {% if p.cash %}
+          <div class="notice notice-warn" style="margin:.7rem 0;padding:.5rem .8rem;font-size:.85rem">
+            [ CASH DIFFERENCE ] {{ p.get_payer_display }} adds <strong>₹{{ p.cash }}</strong> as balance settlement
+          </div>
+        {% endif %}
+        <div style="display:flex;gap:2rem;padding-top:.7rem;border-top:1px solid var(--border);font-size:.82rem;color:var(--txt-4);flex-wrap:wrap;font-family:'Space Grotesk',monospace">
+          <span>METHOD: {{ p.method|upper }}</span>
+          <span>ARRANGEMENTS: {{ p.handover }}</span>
+          {% if p.method == "Meet in person" and p.meeting_location %}<span>MEETING PLACE: {{ p.meeting_location }}</span>{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+
+    <!-- Pending actions -->
+    {% if swap.status == 'pending' %}
+      <form class="action-bar" method="post">
+        {% csrf_token %}
+        <input name="version" type="hidden" value="{{ latest.pk }}">
+        {% if can_reply %}
+          <button class="button btn-sharp btn-primary" name="action" value="accept">ACCEPT OFFER</button>
+          <button class="button btn-sharp btn-secondary" name="action" value="decline">DECLINE</button>
+        {% else %}
+          <button class="button btn-sharp btn-secondary" name="action" value="withdraw">WITHDRAW OFFER</button>
+        {% endif %}
+      </form>
+      {% if can_reply %}
+        <details style="margin-top:1.2rem" {% if counter.errors %}open{% endif %}>
+          <summary class="faq-summary">SUBMIT COUNTER-PROPOSAL</summary>
+          <form method="post" style="padding-top:.8rem">
+            {% csrf_token %}
+            <input name="version" type="hidden" value="{{ latest.pk }}">
+            {{ counter.as_p }}
+            <button class="button btn-sharp btn-primary" name="action" value="counter" style="margin-top:.8rem">SEND COUNTER-OFFER</button>
+          </form>
+        </details>
+      {% endif %}
+    {% endif %}
+
+    <!-- ── Accepted: payment + handover ─────────────────────── -->
+    {% if swap.status == 'accepted' %}
+
+      <!-- Payment panel (shown when cash is involved) -->
+      {% if latest.cash %}
+        <div class="payment-panel">
+          <p class="eyebrow" style="margin-bottom:.4rem">[ CASH SETTLEMENT REQUIRED ]</p>
+          <p style="font-size:.9rem;color:var(--txt-3);margin-bottom:.2rem">
+            <strong style="color:var(--txt)">{{ latest.get_payer_display }}</strong> owes an agreed cash difference of:
+          </p>
+          <div class="payment-amount">₹{{ latest.cash }}</div>
+
+          <p>Arrange the cash difference directly with the other participant. SwapSphere records the agreed amount.</p>
+        </div>
+      {% endif %}
+
+      <!-- Handover confirmation -->
+      <div class="panel-sharp" style="margin-top:1.2rem">
+        <h3 style="margin-bottom:.8rem">PHYSICAL HANDOVER CONFIRMATION</h3>
+        <div style="display:flex;gap:2rem;font-size:.88rem;margin-bottom:1rem;flex-wrap:wrap">
+          <div>
+            <p style="margin:0;font-size:.75rem;color:var(--txt-4);font-weight:700;text-transform:uppercase;letter-spacing:.06em">REQUESTER</p>
+            <p style="margin:.2rem 0;font-weight:700;font-family:'Space Grotesk',monospace;color:{% if swap.requester_confirmed %}var(--forest){% else %}var(--txt-3){% endif %}">
+              {% if swap.requester_confirmed %}[ CONFIRMED ]{% else %}[ PENDING ]{% endif %}
+            </p>
+          </div>
+          <div>
+            <p style="margin:0;font-size:.75rem;color:var(--txt-4);font-weight:700;text-transform:uppercase;letter-spacing:.06em">OWNER</p>
+            <p style="margin:.2rem 0;font-weight:700;font-family:'Space Grotesk',monospace;color:{% if swap.owner_confirmed %}var(--forest){% else %}var(--txt-3){% endif %}">
+              {% if swap.owner_confirmed %}[ CONFIRMED ]{% else %}[ PENDING ]{% endif %}
+            </p>
+          </div>
+        </div>
+        {% if user == swap.requester and swap.requester_confirmed or user == swap.target.owner and swap.owner_confirmed %}
+          <p>Your handover is confirmed. Waiting for the other participant.</p>
+        {% else %}
+          <form method="post">
+            {% csrf_token %}
+            <button name="action" value="confirm" class="button btn-sharp btn-primary">CONFIRM MY HANDOVER</button>
+          </form>
+        {% endif %}
+      </div>
+
+    {% endif %}
+
+    <!-- Review panel -->
+    {% if swap.status == 'completed' and not reviewed %}
+      <div class="panel-sharp" style="margin-top:1.2rem">
+        <h3 style="margin-bottom:.8rem">SUBMIT TRANSCRIPT REVIEW</h3>
+        <form method="post">
+          {% csrf_token %}
+          {{ review_form.as_p }}
+          <button name="action" value="review" class="button btn-sharp btn-primary" style="margin-top:.6rem">SUBMIT AUDIT</button>
+        </form>
+      </div>
+    {% endif %}
+
+    {% if latest.method == "Meet in person" and latest.meeting_location %}
+      <div style="margin-top:2.2rem">
+        <h3>Meeting directions</h3>
+        <div class="map-wrap-sharp">
+          <div class="map-header-sharp">
+            <span>{{ latest.meeting_location }}</span>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ latest.meeting_location|urlencode:"" }}"
+               target="_blank" rel="noopener noreferrer">Directions &rarr;</a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+  </section>
+
+  <!-- ── Right: Conversation ─────────────────────────────────── -->
+  <aside>
+    <div class="panel-sharp" style="padding:1.4rem">
+      <h3 style="margin-bottom:1rem">SECURE MESSAGING CHANNEL</h3>
+
+      <div class="chat-thread">
+        {% for m in swap.messages.all %}
+          <div class="msg-bubble {% if m.author == user %}msg-mine{% else %}msg-theirs{% endif %}">
+            <div class="who">{{ m.author.first_name|upper }}</div>
+            <div class="body">{{ m.body }}</div>
+            <div class="when">{{ m.created|date:"j M, H:i" }}</div>
+          </div>
+        {% empty %}
+          <p style="font-size:.85rem;color:var(--txt-4)">[ CHANNEL IDLE &mdash; ENTER TERMS BELOW ]</p>
+        {% endfor %}
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        {{ message_form.as_p }}
+        <button name="action" value="message" class="button btn-sharp btn-primary" style="width:100%;margin-top:.6rem">TRANSMIT MESSAGE</button>
+      </form>
+
+      <p style="margin-top:1.2rem;text-align:center;font-size:.78rem">
+        <a href="{% url 'report' 'exchange' swap.pk %}" style="color:var(--txt-4)">FILE DISPUTE NOTICE</a>
+      </p>
+    </div>
+  </aside>
+
+</div>
+{% endblock %}

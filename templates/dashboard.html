@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}My Swaps Dashboard{% endblock %}
+{% block content %}
+
+<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.2rem;flex-wrap:wrap;gap:1rem">
+  <div>
+    <p class="eyebrow" style="margin-bottom:.3rem">AUTHENTICATED MEMBER: {{ user.first_name|upper }}</p>
+    <h1 style="margin:0">Dashboard &amp; Exchange Control</h1>
+  </div>
+  <a class="button btn-sharp btn-primary" href="{% url 'new' %}">+ LIST AN ASSET</a>
+</div>
+
+<section class="panel-sharp" id="notifications" aria-label="Notifications" style="padding:1rem 1.4rem;margin-bottom:1.5rem">
+    <h2 style="font-size:1rem;margin-bottom:.5rem">Notifications</h2>
+    {% for n in notices %}
+      <div class="row" style="border-radius:0">
+        {% if n.exchange_id %}
+          <a href="{% url 'exchange' n.exchange_id %}" style="font-size:.87rem;color:var(--txt);font-weight:600">{{ n.text }}</a>
+        {% else %}
+          <span style="font-size:.87rem;color:var(--txt-2)">{{ n.text }}</span>
+        {% endif %}
+        <small>{{ n.created|date:"j M, H:i" }}</small>
+      </div>
+    {% empty %}
+      <p style="color:var(--txt-4);font-size:.84rem">New trade offers and replies will appear here.</p>
+    {% endfor %}
+</section>
+
+<!-- Stat strip (Sharp & Minimalist) -->
+<div class="stat-strip-sharp">
+  <div class="stat-cell-sharp">
+    <div class="stat-cell-tag">[ ACTIVE INVENTORY ]</div>
+    <div class="stat-cell-num">{{ items|length }}</div>
+    <div class="stat-cell-lbl">MY LISTINGS ONLINE</div>
+  </div>
+  <div class="stat-cell-sharp">
+    <div class="stat-cell-tag">[ BILATERAL EXCHANGES ]</div>
+    <div class="stat-cell-num">{{ exchanges|length }}</div>
+    <div class="stat-cell-lbl">RECORDED SWAPS</div>
+  </div>
+  <div class="stat-cell-sharp">
+    <div class="stat-cell-tag">[ TRACKED ASSETS ]</div>
+    <div class="stat-cell-num">{{ saved|length }}</div>
+    <div class="stat-cell-lbl">SAVED TO WISHLIST</div>
+  </div>
+</div>
+
+<div class="columns">
+  <!-- Main -->
+  <section>
+    <p class="section-sep">ACTIVE PROPOSALS &amp; EXCHANGES</p>
+    {% for s in exchanges %}
+      <a class="row" href="{% url 'exchange' s.pk %}">
+        <b>{{ s.target }}</b>
+        <span>
+          {% if s.requester == user %}[ OUTGOING PROPOSAL ]{% else %}[ INCOMING PROPOSAL ]{% endif %}
+          &nbsp;&middot;&nbsp;
+          <span class="pill pill-{{ s.status }}">{{ s.get_status_display|upper }}</span>
+        </span>
+      </a>
+    {% empty %}
+      <div class="empty-state" style="padding:2.5rem 1rem">
+        <p style="color:var(--txt-3);margin-bottom:.8rem;font-size:.9rem">Zero active exchanges recorded.</p>
+        <a class="button btn-sharp btn-secondary btn-sm" href="{% url 'marketplace' %}">EXPLORE DIRECTORY &rarr;</a>
+      </div>
+    {% endfor %}
+
+    <p class="section-sep">MY CATALOGED ASSETS</p>
+    {% for i in items %}
+      <a class="row" href="{% url 'listing' i.pk %}">
+        <b>{{ i }}</b>
+        <span><span class="pill pill-{{ i.state }}">{{ i.get_state_display|upper }}</span></span>
+      </a>
+    {% empty %}
+      <div class="empty-state" style="padding:2.5rem 1rem">
+        <p style="color:var(--txt-3);margin-bottom:.8rem;font-size:.9rem">You have not cataloged any equipment yet.</p>
+        <a class="button btn-sharp btn-primary btn-sm" href="{% url 'new' %}">+ LIST FIRST ITEM</a>
+      </div>
+    {% endfor %}
+
+    <p class="section-sep">TRACKED WISHLIST</p>
+    {% for s in saved %}
+      <a class="row" href="{% url 'listing' s.listing_id %}">
+        <b>{{ s.listing }}</b>
+        {% if s.note %}<span>MEMO: {{ s.note }}</span>{% endif %}
+      </a>
+    {% empty %}
+      <p style="color:var(--txt-4);font-size:.84rem;padding:.5rem 0">Save assets while exploring the directory to log them here.</p>
+    {% endfor %}
+  </section>
+
+  <!-- Sidebar -->
+  <aside>
+    <div class="panel-sharp" style="padding:1.4rem">
+      <p class="section-sep">RECENTLY INSPECTED</p>
+      {% for i in recent %}
+        <a class="row" href="{% url 'listing' i.pk %}" style="border-radius:0">
+          <b style="font-size:.87rem">{{ i }}</b>
+        </a>
+      {% empty %}
+        <p style="color:var(--txt-4);font-size:.84rem">Inspected assets will appear here.</p>
+      {% endfor %}
+
+      {% if reports %}
+        <p class="section-sep">MODERATION REPORTS</p>
+        {% for r in reports %}
+          <div class="row" style="border-radius:0">
+            <span style="font-size:.84rem;color:var(--txt-2)">Report #{{ r.pk }} ({% if r.listing %}LISTING{% elif r.exchange %}EXCHANGE{% elif r.member %}MEMBER{% else %}GENERAL{% endif %})</span>
+            <small>Status: {{ r.status|upper }}</small>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </aside>
+</div>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Page Unavailable{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="panel-sharp narrow" style="text-align:center;padding:3rem 2rem">
+    <div class="code">[ 404 ]</div>
+    <h1>Page unavailable</h1>
+    <p style="color:var(--txt-2);margin-bottom:1.8rem">The page you're looking for doesn't exist or has been moved.</p>
+    <a class="button btn-sharp btn-primary" href="{% url 'home' %}">&larr; BACK TO MARKETPLACE</a>
+  </div>
+</div>
+{% endblock %}

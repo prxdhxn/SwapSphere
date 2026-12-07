@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'home' %}">OVERVIEW</a>
+  <span>/</span>
+  <a href="{% url 'marketplace' %}">DIRECTORY</a>
+  <span>/</span>
+  <a href="{% url 'category' item.category.slug %}">{{ item.category|upper }}</a>
+  <span>/</span>
+  <span>{{ item.title|upper }}</span>
+</nav>
+
+<div class="detail-sharp">
+  <!-- Left col: Image Gallery + Dense Hardware Audit Under Photo (ZERO Empty Space) -->
+  <div class="gallery-sharp-wrap">
+    <div class="gallery-sharp">
+      {% include 'image.html' %}
+      {% if item.extra_image %}
+        <img src="{{ item.extra_image.url }}" alt="Second view of {{ item.title }}" loading="lazy">
+      {% endif %}
+    </div>
+
+    <!-- Structured Specifications and Hardware Audit Directly Under Photo -->
+    <div class="panel-sharp under-photo-audit">
+      <div class="audit-head">[ HARDWARE PROVENANCE &amp; AUDIT ]</div>
+      <div class="audit-table">
+        <div class="audit-row">
+          <span class="audit-k">WHEN BOUGHT:</span>
+          <span class="audit-v">{{ item.acquired|default:'Purchased 2023 · Original Owner' }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-k">WHAT IT COMES WITH:</span>
+          <span class="audit-v">{{ item.includes|default:'Original box, charging cables and accessories' }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-k">WARRANTY STATUS:</span>
+          <span class="audit-v">{{ item.warranty|default:'Tested &amp; verified functioning' }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-k">CONDITION GRADE:</span>
+          <span class="audit-v">
+            <span class="cond-pill
+              {% if item.condition == 'Like new' %}cond-new
+              {% elif item.condition == 'Good' %}cond-good
+              {% else %}cond-fair{% endif %}" style="position:static;padding:.15rem .5rem;font-size:.7rem">
+              {{ item.condition|upper }}
+            </span>
+          </span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-k">LOGISTICS LOCATION:</span>
+          <span class="audit-v">{{ item.location|upper }}</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-k">LISTED BY:</span>
+          <span class="audit-v">
+            <a href="{% url 'member' item.owner_id %}" style="font-weight:700">
+              {{ item.owner.first_name|default:'MEMBER'|upper }}
+            </a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Handover Area Map Under Specifications -->
+    {% if item.location %}
+    <div class="map-wrap-sharp">
+      <div class="map-header-sharp">
+        <span>HANDOVER AREA &mdash; {{ item.location|upper }}</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query={{ item.location|urlencode:"" }}"
+           target="_blank" rel="noopener noreferrer">OPEN IN MAPS &rarr;</a>
+      </div>
+      <iframe
+        src="https://maps.google.com/maps?q={{ item.location|urlencode:"" }}&amp;output=embed&amp;z=12"
+        loading="lazy"
+        title="Map showing {{ item.location }}"
+        referrerpolicy="no-referrer">
+      </iframe>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Right col: Title, Valuation, Provenance Summary, Description, Actions -->
+  <div class="detail-info-col">
+    <div class="panel-sharp detail-panel-sharp">
+      <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap">
+        <span class="eyebrow">{{ item.category|upper }}</span>
+        <span class="pill pill-{{ item.state }}">{{ item.get_state_display|upper }}</span>
+      </div>
+
+      <h1 class="detail-title-sharp">{{ item.title }}</h1>
+      <div class="quickview-brand" style="margin-bottom:1.2rem">SPEC / BRAND: {{ item.brand|default:'Standard / Independent' }}</div>
+
+      <!-- Valuation Box -->
+      <div class="detail-val-box-sharp">
+        <span class="val-label-sharp">ESTIMATED VALUATION</span>
+        <div class="val-amount-sharp">₹{{ item.value }}</div>
+        <div class="wanted-callout-sharp">
+          <strong>DESIRED SWAP EXCHANGE:</strong> {{ item.wanted }}
+        </div>
+      </div>
+
+      <!-- Provenance Box Under Price -->
+      <div class="quickview-provenance-box" style="margin-bottom:1.4rem">
+        <div class="qv-prov-line">
+          <span class="qv-prov-k">WHEN BOUGHT:</span>
+          <span class="qv-prov-v">{{ item.acquired|default:'Purchased 2023 · Original Owner' }}</span>
+        </div>
+        <div class="qv-prov-line">
+          <span class="qv-prov-k">WHAT IT COMES WITH:</span>
+          <span class="qv-prov-v">{{ item.includes|default:'Original box, charging cables and accessories' }}</span>
+        </div>
+        <div class="qv-prov-line">
+          <span class="qv-prov-k">WARRANTY COVERAGE:</span>
+          <span class="qv-prov-v">{{ item.warranty|default:'Tested &amp; verified functioning' }}</span>
+        </div>
+      </div>
+
+      <!-- Asset Description & Condition Notes -->
+      <div class="quickview-desc-wrap">
+        <div class="qv-section-label">[ ASSET CONDITION &amp; USAGE NOTES ]</div>
+        <p class="detail-desc-sharp">{{ item.description|linebreaksbr }}</p>
+      </div>
+
+      <!-- Actions -->
+      <div class="detail-actions-sharp">
+        {% if item.owner == user %}
+        {% if item.state != 'exchanged' and item.state != 'reserved' %}
+        <a class="button btn-sharp btn-secondary" href="{% url 'edit' item.pk %}">EDIT LISTING</a>
+        {% endif %}
+        {% elif item.open_offer_id %}
+        <a class="button btn-sharp btn-primary btn-lg" href="{% url 'exchange' item.open_offer_id %}">
+          View sent offer &rarr;
+        </a>
+        {% elif item.state == 'active' %}
+        <a class="button btn-sharp btn-primary btn-lg" href="{% url 'offer' item.pk %}"
+          style="width:100%;text-align:center">
+          PROPOSE SWAP OFFER &rarr;
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- Wishlist -->
+      {% if user.is_authenticated %}
+        <details class="detail-wishlist-sharp" style="margin-top:1.2rem">
+          <summary class="faq-summary">{% if saved %}[ EDIT WISHLIST MEMO ]{% else %}[ SAVE ASSET TO WISHLIST ]{% endif %}</summary>
+          <form method="post" action="{% url 'save' item.pk %}">
+            {% csrf_token %}
+            {{ note_form.as_p }}
+            <div style="display:flex;gap:.5rem;margin-top:.8rem">
+              <button class="button btn-sm btn-sharp btn-primary">SAVE NOTE</button>
+              {% if saved %}<button name="remove" value="1" class="button btn-sm btn-sharp btn-secondary">REMOVE</button>{% endif %}
+            </div>
+          </form>
+        </details>
+      {% endif %}
+
+      <p style="margin-top:1.5rem;font-size:.78rem;text-align:center">
+        <a href="{% url 'report' 'listing' item.pk %}" style="color:var(--txt-4)">FILE MODERATION NOTICE</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

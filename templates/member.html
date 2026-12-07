@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}{{ person.first_name|default:'Member'|upper }}{% endblock %}
+{% block content %}
+
+<!-- Profile banner (Sharp & Minimalist) -->
+<div class="profile-banner-sharp">
+  {% if profile.photo %}
+    <img class="avatar-sharp" src="{{ profile.photo.url }}" alt="Profile photo of {{ person.first_name }}">
+  {% else %}
+    <div class="avatar-init-sharp">{{ person.first_name|first|default:'?' }}</div>
+  {% endif %}
+  <div style="flex:1">
+    <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+      <span class="eyebrow">MEMBER DOSSIER</span>
+    </div>
+    <h1 style="margin:.3rem 0 .5rem">{{ person.first_name|default:'Member'|upper }}</h1>
+    {% if profile.location %}
+      <p style="font-size:.9rem;margin:0 0 .3rem;color:var(--txt-3)">LOCATION: <strong>{{ profile.location|upper }}</strong></p>
+    {% endif %}
+    {% if rating %}
+      <div style="margin:.4rem 0;font-family:'Space Grotesk',monospace;font-size:.9rem">
+        <span style="font-weight:800;color:var(--brand)">REPUTATION SCORE: {{ rating|floatformat:1 }} / 5.0</span>
+        <span style="color:var(--txt-4);margin-left:.4rem">({{ person.feedback.count }} completed exchanges)</span>
+      </div>
+    {% endif %}
+    {% if profile.bio %}<p style="margin:.8rem 0 0;max-width:560px;font-size:.92rem;line-height:1.6;color:var(--txt-2)">{{ profile.bio }}</p>{% endif %}
+    {% if profile.preferences %}
+      <div style="margin-top:.8rem;padding:.4rem .8rem;background:var(--bg-subtle);border-left:2px solid var(--brand);display:inline-block">
+        <span style="font-size:.82rem;color:var(--txt-2);font-family:'Space Grotesk',sans-serif">DESIRED ITEMS: {{ profile.preferences|upper }}</span>
+      </div>
+    {% endif %}
+    <div style="margin-top:1.4rem;display:flex;gap:.7rem;flex-wrap:wrap">
+      {% if user == person %}
+        <a class="button btn-sharp btn-primary btn-sm" href="{% url 'profile_edit' %}">EDIT DOSSIER</a>
+      {% else %}
+        <a class="button btn-sharp btn-secondary btn-sm" href="{% url 'report' 'member' person.pk %}">SUBMIT REPORT</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if user == person or profile_offers %}
+  <section class="panel-sharp" aria-labelledby="profile-trade-offers" style="padding:1rem 1.4rem;margin-top:1.5rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap">
+      <h2 id="profile-trade-offers" style="margin:0">Trade offers</h2>
+      <a class="button btn-sharp btn-secondary btn-sm" href="{% url 'dashboard' %}">My Swaps</a>
+    </div>
+    {% for offer in profile_offers %}
+      <a class="row" href="{% url 'exchange' offer.pk %}">
+        <b>{{ offer.target }}</b>
+        <span>
+          {% if offer.requester_id == user.pk %}Sent offer{% else %}Received offer{% endif %}
+          <span class="pill pill-{{ offer.status }}">{{ offer.get_status_display }}</span>
+        </span>
+      </a>
+    {% empty %}
+      <p style="margin:.8rem 0 0">You have no open trade offers.</p>
+    {% endfor %}
+  </section>
+{% endif %}
+
+<div class="section-split-head" style="margin-top:3rem">
+  <div>
+    <h2>Active Catalog from {{ person.first_name|default:'Member'|upper }}</h2>
+    <p class="section-lead">Listings presently open for bilateral trade proposals.</p>
+  </div>
+  <span class="count-badge-sharp">{{ items|length }} ASSETS</span>
+</div>
+
+<div class="grid">
+  {% for item in items %}
+    {% include 'card.html' %}
+  {% empty %}
+    <div class="empty-state" style="grid-column:1/-1">
+      <div class="empty-code">[ ZERO ACTIVE ASSETS ]</div>
+      <h3>No listings currently available</h3>
+      <p>This member does not have active equipment open for negotiation at this time.</p>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="section-split-head" style="margin:4rem 0 1.2rem">
+  <div>
+    <h2>Reciprocal Exchange Transcripts</h2>
+    <p class="section-lead">Logged reviews and accuracy audits from verified completed swaps.</p>
+  </div>
+  <span class="count-badge-sharp">{{ person.feedback.all|length }} LOGS</span>
+</div>
+
+{% for review in person.feedback.all %}
+  <article class="panel-sharp" style="margin-bottom:.8rem">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:.6rem;flex-wrap:wrap;font-family:'Space Grotesk',monospace;font-size:.84rem">
+      <span style="font-weight:800;color:var(--brand)">[ SCORE: {{ review.overall }}.0 / 5.0 ]</span>
+      <span style="color:var(--txt-3)">COMMUNICATION: {{ review.communication }}/5</span>
+      <span style="color:var(--txt-3)">ACCURACY: {{ review.accuracy }}/5</span>
+    </div>
+    {% if review.comment %}
+      <p style="font-size:.92rem;margin:0;line-height:1.6;color:var(--txt-2)">"{{ review.comment }}"</p>
+    {% endif %}
+  </article>
+{% empty %}
+  <div class="panel-sharp text-center" style="padding:2.5rem">
+    <p style="color:var(--txt-4);margin:0;font-size:.88rem">[ ZERO LOGGED TRANSCRIPTS YET ]</p>
+  </div>
+{% endfor %}
+
+{% endblock %}

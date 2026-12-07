@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Trade & Buy Marketplace{% endblock %}
+{% block content %}
+
+<div class="market-header">
+  <div class="market-header-main">
+    <p class="eyebrow">ACTIVE INVENTORY</p>
+    <h1>Trade &amp; Buy Directory</h1>
+    <p class="market-sub">Direct peer-to-peer asset exchange. Zero transaction tax. Propose bilateral trades or cash balance terms.</p>
+  </div>
+  <div class="market-count-badge">
+    <span class="count-num">{{ total_count }}</span>
+    <span class="count-lbl">LISTINGS ONLINE</span>
+  </div>
+</div>
+
+<!-- Search & Sort Protocol Bar -->
+<form class="market-filter-bar" method="get" role="search">
+  <div class="market-search-box">
+    <input name="q" aria-label="Search directory" value="{{ q }}" placeholder="Search by title, equipment, location, or desired swap…">
+  </div>
+  <div class="market-sort-box">
+    <select name="sort" aria-label="Sort order" onchange="this.form.submit()">
+      <option value="new" {% if order != 'value' %}selected{% endif %}>NEWEST ADDITIONS</option>
+      <option value="value" {% if order == 'value' %}selected{% endif %}>LOWEST VALUATION</option>
+    </select>
+  </div>
+  <button type="submit" class="button btn-sharp">FILTER DIRECTORY</button>
+  {% if q or category %}
+    <a href="{% url 'marketplace' %}" class="button btn-ghost btn-sharp">RESET</a>
+  {% endif %}
+</form>
+
+<!-- Sharp Category Matrix -->
+<div class="category-matrix" aria-label="Category filtration">
+  <a class="cat-cell {% if not category %}is-active{% endif %}" href="{% url 'marketplace' %}?q={{ q|urlencode }}">
+    <span class="cat-cell-name">ALL DEPARTMENTS</span>
+  </a>
+  {% for c in categories %}
+    <a class="cat-cell {% if category == c %}is-active{% endif %}" href="{% url 'category' c.slug %}?q={{ q|urlencode }}">
+      <span class="cat-cell-name">{{ c.name|upper }}</span>
+    </a>
+  {% endfor %}
+</div>
+
+<!-- Listings Grid -->
+<div class="grid">
+  {% for item in items %}
+    {% include 'card.html' %}
+  {% empty %}
+    <div class="empty-state">
+      <div class="empty-code">[ NO MATCHING ASSETS ]</div>
+      <h3>Directory query returned zero results</h3>
+      <p>Adjust your search filters or catalog an item to initiate a new trade cluster.</p>
+      <div style="margin-top:1.5rem">
+        <a class="button btn-sharp" href="{% url 'new' %}">+ LIST AN ASSET</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

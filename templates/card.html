@@ -1,0 +1,70 @@
+{% load static %}
+<article class="card">
+  <a class="card-link" href="{% url 'listing' item.pk %}"
+    onclick="if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0 && window.openQuickView?.({{ item.pk }}, this)) event.preventDefault();">
+    <div class="cover">
+      {% include 'image.html' %}
+      <span class="card-label">{{ item.category }}</span>
+      <span class="cond-pill
+        {% if item.condition == 'Like new' %}cond-new
+        {% elif item.condition == 'Good' %}cond-good
+        {% else %}cond-fair{% endif %}">
+        {{ item.condition|upper }}
+      </span>
+      <div class="card-inspect-hint">
+        <span>[ QUICK INSPECT &rarr; ]</span>
+      </div>
+    </div>
+    <div class="cardbody">
+      <div class="card-top-row">
+        <span class="card-loc">{{ item.location|upper }}</span>
+        <span class="card-price-seal">₹{{ item.value|floatformat:"-2" }}</span>
+      </div>
+      <h3 class="card-title">{{ item.title }}</h3>
+
+      <!-- Structured specs under title -->
+      <div class="card-specs-summary">
+        <div class="card-spec-line">
+          <span class="card-spec-k">BOUGHT:</span>
+          <span class="card-spec-v">{{ item.acquired|default:'Purchased 2023 · Original Owner' }}</span>
+        </div>
+        <div class="card-spec-line">
+          <span class="card-spec-k">INCLUDES:</span>
+          <span class="card-spec-v">{{ item.includes|default:'Original box & accessories'|truncatechars:45 }}</span>
+        </div>
+        <div class="card-spec-line">
+          <span class="card-spec-k">WARRANTY:</span>
+          <span class="card-spec-v">{{ item.warranty|default:'Tested & functioning' }}</span>
+        </div>
+      </div>
+
+      <div class="wanted-box">
+        <span class="wanted-tag">SWAP FOR</span>
+        <span class="wanted-text">{{ item.wanted }}</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- Item Metadata for Quick-View Pop-Up Modal -->
+  <script type="application/json" id="item-data-{{ item.pk }}">
+  {
+    "id": {{ item.pk }},
+    "title": "{{ item.title|escapejs }}",
+    "category": "{{ item.category|upper|escapejs }}",
+    "condition": "{{ item.condition|upper|escapejs }}",
+    "condClass": "{% if item.condition == 'Like new' %}cond-new{% elif item.condition == 'Good' %}cond-good{% else %}cond-fair{% endif %}",
+    "value": "{{ item.value|floatformat:"-2" }}",
+    "wanted": "{{ item.wanted|escapejs }}",
+    "acquired": "{{ item.acquired|default:'Purchased 2023 · Original Owner'|escapejs }}",
+    "includes": "{{ item.includes|default:'Original box, cables and documentation'|escapejs }}",
+    "warranty": "{{ item.warranty|default:'Tested & Verified Functioning'|escapejs }}",
+    "location": "{{ item.location|upper|escapejs }}",
+    "brand": "{{ item.brand|default:'Standard / Independent'|escapejs }}",
+    "owner": "{{ item.owner.first_name|default:'Member'|upper|escapejs }}",
+    "desc": "{{ item.description|escapejs }}",
+    "offerUrl": "{% if item.open_offer_id %}{% url 'exchange' item.open_offer_id %}{% elif item.owner_id != user.pk and item.state == 'active' %}{% url 'offer' item.pk %}{% endif %}",
+    "offerSent": {% if item.open_offer_id %}true{% else %}false{% endif %},
+    "detailUrl": "{% url 'listing' item.pk %}"
+  }
+  </script>
+</article>

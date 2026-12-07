@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Request Error{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="panel-sharp narrow" style="text-align:center;padding:3rem 2rem">
+    <div class="code" style="color:var(--red)">[ 500 ]</div>
+    <h1>Something went wrong</h1>
+    <p style="color:var(--txt-2);margin-bottom:1.8rem">An unexpected server error occurred while processing your request.</p>
+    <a class="button btn-sharp btn-primary" href="{% url 'home' %}">&larr; RETURN TO MARKETPLACE</a>
+  </div>
+</div>
+{% endblock %}

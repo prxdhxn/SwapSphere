@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="panel-sharp narrow" style="margin-top:2rem">
+  <p class="eyebrow" style="margin-bottom:.5rem">SWAPSPHERE PROTOCOL</p>
+  <h1 style="margin-bottom:1.5rem">{{ title }}</h1>
+  {% if offer_listing_required %}
+    <p>Publish an item of your own before you can send a trade offer.</p>
+    <a href="{% url 'new' %}" class="button btn-sharp btn-primary">List an item</a>
+  {% else %}
+    <form method="post" enctype="multipart/form-data" class="sharp-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div style="margin-top:1.5rem;display:flex;gap:.7rem;flex-wrap:wrap">
+        <button class="button btn-sharp btn-primary">{{ button }}</button>
+        <a href="javascript:history.back()" class="button btn-sharp btn-secondary">Cancel</a>
+      </div>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

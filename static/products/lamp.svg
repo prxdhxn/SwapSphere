@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 600 350" preserveAspectRatio="xMidYMid slice"><title>Orange desk lamp</title><defs>
+<linearGradient id="silver" x2=".2" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e5e4d8"/><stop offset=".45" stop-color="#b9bcb3"/><stop offset="1" stop-color="#8a918a"/></linearGradient>
+<radialGradient id="glass" cx=".32" cy=".25" r=".9"><stop stop-color="#81a99d"/><stop offset=".55" stop-color="#344e4c"/><stop offset="1" stop-color="#121d21"/></radialGradient>
+<pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#373b38"/><path d="M1 1h1m1 3h1" stroke="#4a4e49"/></pattern>
+<linearGradient id="orange"><stop stop-color="#ae512d"/><stop offset=".44" stop-color="#f8a261"/><stop offset="1" stop-color="#ce632f"/></linearGradient>
+<pattern id="paper" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#e9ddbd"/><path d="M0 4h5" stroke="#d6c9a7" stroke-width=".8"/></pattern>
+<linearGradient id="gunmetal"><stop stop-color="#75807c"/><stop offset=".38" stop-color="#525f5c"/><stop offset="1" stop-color="#293235"/></linearGradient>
+<linearGradient id="canvas" x2=".3" y2="1"><stop stop-color="#bdbe8b"/><stop offset=".48" stop-color="#88956b"/><stop offset="1" stop-color="#5e704f"/></linearGradient>
+<linearGradient id="wood"><stop stop-color="#cb8e4a"/><stop offset=".45" stop-color="#eec078"/><stop offset=".7" stop-color="#dca25f"/><stop offset="1" stop-color="#ca8b4a"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="8"/></filter><radialGradient id="bg" cx=".36" cy=".23" r="1"><stop stop-color="#d4e9da"/><stop offset="1" stop-color="#a6c8ac"/></radialGradient></defs><rect width="600" height="350" fill="url(#bg)"/><ellipse cx="302" cy="286" rx="107" ry="8" fill="#3f352c" opacity=".18" filter="url(#blur)"/>
+<g stroke-linejoin="round"><ellipse cx="293" cy="283" rx="74" ry="11" fill="#4b5549" opacity=".3"/>
+<path d="M248 267q14-14 49-15 46 0 62 15l2 9q-29 14-118 1z" fill="#a44825"/>
+<ellipse cx="301" cy="265" rx="54" ry="11" fill="#e87f45"/>
+<g fill="none" stroke-linecap="round"><path d="M302 256l-54-87 83-67" stroke="#713d29" stroke-width="15"/>
+<path d="M306 249l-51-80 82-64" stroke="#ee934f" stroke-width="7"/>
+<path d="M287 251l-55-82 87-72" stroke="#b75631" stroke-width="6"/></g>
+<g fill="#9c4529" stroke="#e68951" stroke-width="4"><circle cx="247" cy="169" r="12"/><circle cx="329" cy="103" r="11"/><circle cx="300" cy="251" r="10"/></g>
+<g transform="rotate(-35 355 114)"><path d="M340 77v-9q12-11 27 0v13" fill="#a94e2d"/>
+<path d="M305 136q2-58 43-62 42-5 58 62z" fill="url(#orange)"/>
+<ellipse cx="355" cy="136" rx="51" ry="12" fill="#ffe1ab" stroke="#b85830" stroke-width="4"/>
+<ellipse cx="355" cy="135" rx="13" ry="8" fill="#fff4d7"/></g>
+<path d="M348 277q28 10 52 4t43 0" fill="none" stroke="#536054" stroke-width="3" stroke-linecap="round"/></g></svg>

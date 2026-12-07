@@ -1,0 +1,287 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Circular Exchange & Peer-to-Peer Marketplace{% endblock %}
+{% block content %}
+
+<!-- ── 1. Hero Section (Sharp & Minimalist) ──────────────────── -->
+<section class="hero-sharp">
+  <div class="hero-sharp-col">
+    <div class="eyebrow-sharp">
+      <span class="eyebrow-dot"></span>
+      THE CIRCULAR TRADING PROTOCOL
+    </div>
+    <h1 class="hero-headline">
+      Trade what you have.<br>
+      Acquire what you <span class="highlight-sharp">need.</span>
+    </h1>
+    <p class="hero-manifesto">
+      SwapSphere is an architectural platform for direct peer-to-peer asset exchange. Bypass retail markup, eliminate platform commission fees, and keep functional equipment circulating indefinitely.
+    </p>
+
+    <div class="hero-cta-group">
+      <a class="button btn-sharp btn-primary" href="{% url 'marketplace' %}">
+        OPEN DIRECTORY &rarr;
+      </a>
+      <a class="button btn-sharp btn-secondary" href="{% url 'new' %}">
+        + LIST AN ASSET
+      </a>
+    </div>
+
+    <!-- Live Protocol Metrics -->
+    <div class="hero-metric-bar">
+      <div class="metric-cell">
+        <span class="metric-val">{{ total_active }}</span>
+        <span class="metric-tag">ACTIVE ASSETS</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-val">100%</span>
+        <span class="metric-tag">PEER DIRECT</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-val">0.0%</span>
+        <span class="metric-tag">COMMISSION</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-sharp-visual">
+    <div class="visual-frame">
+      <div class="visual-header-bar">
+        <span class="visual-label">EXAMPLE SWAP ITEMS</span>
+      </div>
+      <div class="visual-asset-grid">
+        <div class="asset-tile">
+          <div class="asset-tile-tag">ACOUSTIC GUITAR</div>
+          <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=500&q=80&fit=crop" alt="Acoustic Guitar">
+          <div class="asset-tile-body">
+            <b>YAMAHA FG800</b>
+            <span>VALUATION ₹4,500</span>
+          </div>
+        </div>
+        <div class="asset-tile">
+          <div class="asset-tile-tag">STUDIO HEADPHONES</div>
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80&fit=crop" alt="Studio Headphones">
+          <div class="asset-tile-body">
+            <b>AUDIO-TECHNICA M50X</b>
+            <span>VALUATION ₹2,400</span>
+          </div>
+        </div>
+        <div class="asset-tile">
+          <div class="asset-tile-tag">OPTICAL CAMERA</div>
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80&fit=crop" alt="Optical Camera">
+          <div class="asset-tile-body">
+            <b>SONY RX100 COMPACT</b>
+            <span>VALUATION ₹5,200</span>
+          </div>
+        </div>
+        <div class="asset-tile">
+          <div class="asset-tile-tag">ARCHIVAL VOLUMES</div>
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&q=80&fit=crop" alt="Books Collection">
+          <div class="asset-tile-body">
+            <b>DESIGN EDITIONS (SET)</b>
+            <span>VALUATION ₹650</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 2. How-To Part (3-Step Protocol) ──────────────────────── -->
+<section id="protocol" class="section-sharp">
+  <div class="section-title-wrap">
+    <p class="eyebrow">THE MECHANICS</p>
+    <h2>How We Swap in Three Stages</h2>
+    <p class="section-lead">A transparent, contract-like exchange cycle designed for mutual utility and friction-free handovers.</p>
+  </div>
+
+  <div class="protocol-grid">
+    <div class="protocol-step">
+      <div class="protocol-step-num">[ 01 ]</div>
+      <div class="protocol-step-header">INDEX &amp; VALUE</div>
+      <p>Catalog your functional asset with genuine specifications, high-fidelity imagery, and accurate condition documentation. State explicit items you seek in return.</p>
+      <div class="protocol-step-footer">
+        <span>INDEXING: INSTANT</span>
+      </div>
+    </div>
+
+    <div class="protocol-step">
+      <div class="protocol-step-num">[ 02 ]</div>
+      <div class="protocol-step-header">PROPOSE &amp; BALANCE</div>
+      <p>Submit direct swap proposals on available listings. Utilize counter-offers to adjust asset combinations or integrate an agreed cash difference to balance unequal valuations.</p>
+      <div class="protocol-step-footer">
+        <span>TERMS: FLEXIBLE</span>
+      </div>
+    </div>
+
+    <div class="protocol-step">
+      <div class="protocol-step-num">[ 03 ]</div>
+      <div class="protocol-step-header">HANDOVER &amp; REVIEW</div>
+      <p>Coordinate an in-person handover or delivery. Inspect physical assets, mark handover confirmed, and leave transparent reputation feedback.</p>
+      <div class="protocol-step-footer">
+        <span>COMMISSION: 0%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 3. The Better Part (Comparison & Circular Matrix) ──────── -->
+<section id="advantage" class="section-sharp">
+  <div class="section-title-wrap">
+    <p class="eyebrow">COMPARATIVE MATRIX</p>
+    <h2>Why Trading Outperforms Buying &amp; Classifieds</h2>
+    <p class="section-lead">Traditional marketplaces take cuts and extract value. SwapSphere creates direct value between two asset owners.</p>
+  </div>
+
+  <div class="matrix-table-wrap">
+    <table class="sharp-table">
+      <thead>
+        <tr>
+          <th>ATTRIBUTE</th>
+          <th>TRADITIONAL RETAIL</th>
+          <th>CASH CLASSIFIEDS</th>
+          <th class="col-highlight">SWAPSPHERE PROTOCOL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Transaction Tax / Fees</td>
+          <td>Full MSRP + Sales Tax</td>
+          <td>5% &ndash; 15% Platform Take</td>
+          <td class="col-highlight"><strong>0.0% Zero Fee</strong></td>
+        </tr>
+        <tr>
+          <td>Cash Liquidity Required</td>
+          <td>100% Upfront Capital</td>
+          <td>100% Cash Flow</td>
+          <td class="col-highlight"><strong>Existing Asset Equity</strong></td>
+        </tr>
+        <tr>
+          <td>Negotiation Friction</td>
+          <td>Zero (Fixed Price)</td>
+          <td>Aggressive Lowballing</td>
+          <td class="col-highlight"><strong>Structured Counter-Offers</strong></td>
+        </tr>
+        <tr>
+          <td>Ecological Footprint</td>
+          <td>Heavy Manufacturing &amp; Packaging</td>
+          <td>Variable Disposal</td>
+          <td class="col-highlight"><strong>100% Circular Diversion</strong></td>
+        </tr>
+        <tr>
+          <td>Reputation Standard</td>
+          <td>Corporate Return Policy</td>
+          <td>Anonymous &amp; Unmoderated</td>
+          <td class="col-highlight"><strong>Verified Swapper Feedback</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── 4. Curated Inventory Spotlight ────────────────────────── -->
+<section class="section-sharp">
+  <div class="section-split-head">
+    <div>
+      <p class="eyebrow">SPOTLIGHT</p>
+      <h2>Curated Active Listings</h2>
+      <p class="section-lead">Freshly cataloged hardware, instruments, and prints ready for immediate exchange.</p>
+    </div>
+    <a href="{% url 'marketplace' %}" class="button btn-sharp btn-secondary">
+      VIEW ALL INVENTORY ({{ total_active }}) &rarr;
+    </a>
+  </div>
+
+  <div class="grid">
+    {% for item in featured_items %}
+      {% include 'card.html' %}
+    {% empty %}
+      {% for item in items|slice:":3" %}
+        {% include 'card.html' %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ── 6. Operational FAQ (Sharp & Minimalist) ───────────────── -->
+<section class="section-sharp">
+  <div class="section-title-wrap">
+    <p class="eyebrow">PROTOCOL SPECIFICATIONS</p>
+    <h2>Frequently Answered Questions</h2>
+    <p class="section-lead">Key policies regarding valuation, counter-offers, dispute resolution, and security.</p>
+  </div>
+
+  <div class="faq-accordion-group">
+    <details class="faq-box" open>
+      <summary class="faq-summary">HOW ARE ITEMS VALUED IN A BILATERAL SWAP?</summary>
+      <div class="faq-body">
+        Owners set an estimated fair market valuation based on current pre-owned market rates and condition. Valuation serves as an anchor for proposals; traders can freely accept, decline, or counter with balancing terms.
+      </div>
+    </details>
+
+    <details class="faq-box">
+      <summary class="faq-summary">CAN TRADERS BALANCE TRADES WITH CASH DIFFERENCES?</summary>
+      <div class="faq-body">
+        Yes. In any proposal or counter-offer, either party may declare a cash difference (e.g. ₹500 or ₹1,200) to balance assets of unequal valuation. Payment is handled via direct UPI or cash handover upon inspection.
+      </div>
+    </details>
+
+    <details class="faq-box">
+      <summary class="faq-summary">WHAT HAPPENS WHEN COMPETING OFFERS EXIST?</summary>
+      <div class="faq-body">
+        An item remains active until an agreement is formally accepted. Once an offer is accepted, both participating listings enter reserved state simultaneously, and competing pending offers are automatically closed.
+      </div>
+    </details>
+
+    <details class="faq-box">
+      <summary class="faq-summary">WHEN CAN I LEAVE A REVIEW?</summary>
+      <div class="faq-body">
+        After both participants confirm handover, each can leave one review covering item accuracy, communication, and the overall swap.
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ── 7. The Last Part (REVOLVING CATEGORY ARCHIVE BANNER) ──── -->
+<aside class="revolving-ticker-banner" aria-label="Department index">
+  <div class="revolving-ticker-track">
+    <div class="revolving-ticker-content">
+      <span>ANALOG CAMERAS</span>
+      <span class="sep-slash">/</span>
+      <span>ACOUSTIC INSTRUMENTS</span>
+      <span class="sep-slash">/</span>
+      <span>HI-FI AUDIO SYSTEMS</span>
+      <span class="sep-slash">/</span>
+      <span>ARCHIVAL LITERATURE</span>
+      <span class="sep-slash">/</span>
+      <span>MID-CENTURY LIVING</span>
+      <span class="sep-slash">/</span>
+      <span>TECHNICAL APPAREL</span>
+      <span class="sep-slash">/</span>
+      <span>MECHANICAL TIMEPIECES</span>
+      <span class="sep-slash">/</span>
+      <span>DESIGN FURNITURE</span>
+      <span class="sep-slash">/</span>
+    </div>
+    <div class="revolving-ticker-content" aria-hidden="true">
+      <span>ANALOG CAMERAS</span>
+      <span class="sep-slash">/</span>
+      <span>ACOUSTIC INSTRUMENTS</span>
+      <span class="sep-slash">/</span>
+      <span>HI-FI AUDIO SYSTEMS</span>
+      <span class="sep-slash">/</span>
+      <span>ARCHIVAL LITERATURE</span>
+      <span class="sep-slash">/</span>
+      <span>MID-CENTURY LIVING</span>
+      <span class="sep-slash">/</span>
+      <span>TECHNICAL APPAREL</span>
+      <span class="sep-slash">/</span>
+      <span>MECHANICAL TIMEPIECES</span>
+      <span class="sep-slash">/</span>
+      <span>DESIGN FURNITURE</span>
+      <span class="sep-slash">/</span>
+    </div>
+  </div>
+</aside>
+
+{% endblock %}

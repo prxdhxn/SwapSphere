@@ -1,0 +1,26 @@
+{% load static %}
+{% if item.image %}
+  <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+{% elif item.artwork and item.artwork|slice:":4" == "http" %}
+  <img src="{{ item.artwork }}" alt="{{ item.title }}" loading="lazy">
+{% elif item.artwork == 'products/camera.svg' %}
+  <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80&fit=crop&auto=format" alt="{{ item.title }}" loading="lazy">
+{% elif item.artwork == 'products/lamp.svg' %}
+  <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80&fit=crop&auto=format" alt="{{ item.title }}" loading="lazy">
+{% elif item.artwork == 'products/books.svg' %}
+  <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&q=80&fit=crop&auto=format" alt="{{ item.title }}" loading="lazy">
+{% elif item.artwork == 'products/headphones.svg' %}
+  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80&fit=crop&auto=format" alt="{{ item.title }}" loading="lazy">
+{% elif item.artwork == 'products/backpack.svg' %}
+  <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80&fit=crop&auto=format" alt="{{ item.title }}" loading="lazy">
+{% elif item.artwork == 'products/guitar.svg' %}
+  <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=80&fit=crop&auto=format" alt="{{ item.title }}" loading="lazy">
+{% elif item.artwork %}
+  <img src="{% static item.artwork %}" alt="{{ item.title }}" loading="lazy">
+{% else %}
+  <div class="placeholder">
+    <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="opacity:.35">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+    </svg>
+  </div>
+{% endif %}
