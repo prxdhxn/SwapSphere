@@ -65,3 +65,23 @@ Cash differences are recorded as terms between members. Signed-in members get an
 Listing and profile locations are entered manually. An in-person proposal can include a separate public meeting place for the directions link. Delivery instructions and report attachments are accessible through the app's permission-checked pages. Account recovery by email requires a separate email setup and feature.
 
 For a local test run isolated from any database configured in your `.env`, set `DATABASE_URL=sqlite:///:memory:` in your shell and run `python manage.py test`.
+
+
+## Project planning: GitHub issues and milestones
+
+The SwapSphere development work is tracked through the following GitHub issues:
+
+- #1 — Implement User Registration
+- #2 — Display Item Listings
+- #3 — Add Swap Request Feature
+- #4 — Implement Swap Approval Workflow
+- #5 — Fix Invalid Login Error
+- #6 — Test Swap Flow End to End
+
+Planned delivery milestones:
+
+- Requirement Analysis and UI Design
+- Application Development
+- Testing and Deployment
+
+The issues provide requirement statements and acceptance criteria for planning, implementation, and validation.
